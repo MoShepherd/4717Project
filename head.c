@@ -1,8 +1,8 @@
-#include <zmq.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <assert.h>
 #include <string.h>
+#include <nng/nng.h>
 #include "common.h"
 
 #define MAX(i, j) (((i) > (j)) ? (i) : (j))
@@ -10,11 +10,8 @@
 
 #define THRESHOLD 10
 
-char send_buffer[BUFFER_SIZE];
-char recv_buffer[BUFFER_SIZE];
-
-void *push;
-void *pull;
+nng_socket push;
+nng_socket pull;
 
 void split_horizontal(Matrix m, Matrix *top, Matrix *bottom) {
 	top->rows = m.rows / 2;
@@ -54,6 +51,17 @@ void split_vertical(Matrix m, Matrix *left, Matrix *right) {
 	}
 }
 
+void cb(void *arg) {
+	nng_aio **aiop = arg;
+	nng_aio *aio = *aiop;
+	int rc = nng_aio_result(aio);
+	if (rc != 0) {
+		printf("%s\n", nng_strerror(rc));
+	}
+	free(aiop);
+	nng_aio_reap(aio);
+}
+
 int multiply_rec(Matrix a, Matrix b, int threshold, Result_Info ri) {
 	
     // Check condition for matrix multiplication
@@ -66,11 +74,21 @@ int multiply_rec(Matrix a, Matrix b, int threshold, Result_Info ri) {
 	int largest_dimension = MAX(a.rows, MAX(a.columns, b.columns));
     
     if(largest_dimension <= threshold){
-		char *buf = send_buffer;
+		nng_aio **aiop = malloc(sizeof(nng_aio*));
+		int rc = nng_aio_alloc(aiop, cb, aiop);
+		assert(rc == 0);
+		
+		nng_msg *msg;
+		rc = nng_msg_alloc(&msg, sizeof(Result_Info) + matrix_size(a) + matrix_size(b));
+		assert(rc == 0);
+
+		char *buf = nng_msg_body(msg);
 		buf += write_result_info(buf, ri);
 		buf += write_matrix(buf, a);
 		buf += write_matrix(buf, b);
-		zmq_send(push, send_buffer, buf - send_buffer, 0);
+		
+		nng_aio_set_msg(*aiop, msg);
+		nng_socket_send(push, *aiop);
 		return 1;
     }
 
@@ -128,18 +146,24 @@ Matrix multiply(Matrix a, Matrix b) {
 	};
 	
 	int messages = multiply_rec(a, b, THRESHOLD, (Result_Info) { 0, 0 });
+	
 	while (messages) {
-		zmq_recv(pull, recv_buffer, BUFFER_SIZE, 0);
+		nng_msg *msg;
+		nng_recvmsg(pull, &msg, 0);
+		
 		Result_Info info;
-		char *buf = recv_buffer;
+		char *buf = nng_msg_body(msg);
 		buf += read_result_info(buf, &info);
-		Matrix product = read_matrix(buf, NULL);
+		Matrix product;
+		read_matrix(buf, &product);
 		
 		for (int r = 0; r < product.rows; r++) {
 			for (int c = 0; c < product.columns; c++) {
 				result.elems[(r + info.row) * result.columns + c + info.column] += product.elems[r * product.columns + c];
 			}
 		}
+		
+		nng_msg_free(msg);
 		
 		messages--;
 	}
@@ -179,23 +203,31 @@ Matrix random_matrix(int rows, int columns) {
 }
 
 int main() {
-	void *zmq_ctx = zmq_ctx_new();
-	push = zmq_socket(zmq_ctx, ZMQ_PUSH);
-	int high_water_mark = 0;
-	zmq_setsockopt(push, ZMQ_SNDHWM, &high_water_mark, 4);
-	int rc = zmq_bind(push, "tcp://*:4770");
+	nng_init(NULL);
+	
+	nng_log_set_logger(nng_stderr_logger);
+	
+	int rc = 0;
+
+	rc = nng_push0_open(&push);
 	assert(rc == 0);
-	pull = zmq_socket(zmq_ctx, ZMQ_PULL);
-	zmq_setsockopt(pull, ZMQ_RCVHWM, &high_water_mark, 4);
-	rc = zmq_bind(pull, "tcp://*:4771");
+	rc = nng_pull0_open(&pull);
+	assert(rc == 0);
+	
+	rc = nng_listen(push, "tcp://head:4770", NULL, 0);
+	assert(rc == 0);
+	
+	rc = nng_listen(pull, "tcp://head:4771", NULL, 0);
 	assert(rc == 0);
 	
 	printf("head started\n");
 	
 	srand(4770);
 	
-	Matrix m1 = random_matrix(1000, 1000);
-	Matrix m2 = random_matrix(1000, 1000);
+	#define MATRIX_SIZE 100
+	
+	Matrix m1 = random_matrix(MATRIX_SIZE, MATRIX_SIZE);
+	Matrix m2 = random_matrix(MATRIX_SIZE, MATRIX_SIZE);
 	
 	Matrix result = multiply(m1, m2);
 	Matrix reference = multiply_impl(m1, m2);
@@ -220,8 +252,9 @@ int main() {
 	}
 	fflush(stdout);
 	
-	zmq_close(push);
-	zmq_close(pull);
-	zmq_ctx_destroy(zmq_ctx);
+	nng_socket_close(push);
+	nng_socket_close(pull);
+	
+	nng_fini();
 	return 0;
 }

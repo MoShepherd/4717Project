@@ -1,8 +1,6 @@
 #ifndef COMMON_H
 #define COMMON_H
 
-#define BUFFER_SIZE 1024
-
 typedef struct Matrix {
 	float *elems;
 	int rows;
@@ -14,15 +12,17 @@ typedef struct Result_Info {
 	int column;
 } Result_Info;
 
-void write_int(char *buf, int i) {
+int write_int(char *buf, int i) {
 	buf[0] = i % 256;
 	buf[1] = (i >> 8) % 256;
 	buf[2] = (i >> 16) % 256;
 	buf[3] = (i >> 24) % 256;
+	return 4;
 }
 
-int read_int(char *buf) {
-	return buf[0] + (buf[1] << 8) + (buf[2] << 16) + (buf[3] << 24);
+int read_int(char *buf, int *i) {
+	*i = buf[0] + (buf[1] << 8) + (buf[2] << 16) + (buf[3] << 24);
+	return 4;
 }
 
 int write_result_info(char *buf, Result_Info info) {
@@ -37,33 +37,22 @@ int read_result_info(char *buf, Result_Info *info) {
 
 int write_matrix(char *buf, Matrix m) {
 	char *b = buf;
-	write_int(b, m.rows);
-	b += 4;
-	write_int(b, m.columns);
-	b += 4;
+	b += write_int(b, m.rows);
+	b += write_int(b, m.columns);
 	int n = m.rows * m.columns * 4;
 	memcpy(b, m.elems, n);
 	b += n;
 	return n + 8;
 }
 
-Matrix read_matrix(char *buf, int *n) {
+int read_matrix(char *buf, Matrix *m) {
 	char *b = buf;
-	int rows = read_int(b);
-	b += 4;
-	int columns = read_int(b);
-	b += 4;
-	int elems_size = rows * columns * 4;
-	if (n != NULL) {
-		*n = elems_size + 8;
-	}
-	float *elems = malloc(elems_size);
-	memcpy(elems, b, elems_size);
-	return (Matrix) {
-		.elems = elems,
-		.rows = rows,
-		.columns = columns,
-	};
+	b += read_int(b, &m->rows);
+	b += read_int(b, &m->columns);
+	int elems_size = m->rows * m->columns * 4;
+	m->elems = malloc(elems_size);
+	memcpy(m->elems, b, elems_size);
+	return elems_size + 8;
 }
 
 void print_matrix(Matrix m) {
@@ -78,6 +67,10 @@ void print_matrix(Matrix m) {
 	}
 	printf("}\n");
 	fflush(stdout);
+}
+
+int matrix_size(Matrix m) {
+	return m.rows * m.columns * 4 + 8;
 }
 
 #endif

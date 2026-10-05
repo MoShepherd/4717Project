@@ -1,8 +1,8 @@
-#include <zmq.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <assert.h>
 #include <string.h>
+#include <nng/nng.h>
 #include "common.h"
 
 Matrix multiply(Matrix a, Matrix b) {
@@ -24,42 +24,51 @@ Matrix multiply(Matrix a, Matrix b) {
 	return c;
 }
 
-char buf[BUFFER_SIZE];
-
 int main(){
-	void *zmq_ctx = zmq_ctx_new();
-	void *pull = zmq_socket(zmq_ctx, ZMQ_PULL);
-	int high_water_mark = 0;
-	zmq_setsockopt(pull, ZMQ_RCVHWM, &high_water_mark, 4);
-	int rc = zmq_connect(pull, "tcp://head:4770");
+	nng_init(NULL);
+	
+	nng_socket pull, push;
+
+	int rc = 0;	
+	
+	rc = nng_pull0_open(&pull);
 	assert(rc == 0);
-	void *push = zmq_socket(zmq_ctx, ZMQ_PUSH);
-	zmq_setsockopt(push, ZMQ_SNDHWM, &high_water_mark, 4);
-	rc = zmq_connect(push, "tcp://head:4771");
+	rc = nng_push0_open(&push);
+	assert(rc == 0);
+	
+	rc = nng_dial(pull, "tcp://head:4770", NULL, 0);
+	assert(rc == 0);
+	rc = nng_dial(push, "tcp://head:4771", NULL, 0);
+	assert(rc == 0);
 	
 	printf("worker started\n");
 	
 	while (1) {
-		int n = zmq_recv(pull, buf, BUFFER_SIZE, 0);
-		assert(n != -1);
+		nng_msg *msg;
+		nng_recvmsg(pull, &msg, 0);
 		
-		char *b = buf;
+		char *b = nng_msg_body(msg);
 		Result_Info info;
 		b += read_result_info(b, &info);
 		
-		Matrix m1 = read_matrix(b, &n);
-		b += n;
-		Matrix m2 = read_matrix(b, &n);
-		b += n;
-				
+		Matrix m1, m2;
+		b += read_matrix(b, &m1);
+		b += read_matrix(b, &m2);
+		nng_msg_free(msg);
+		
 		Matrix product = multiply(m1, m2);
-		b = buf;
+		
+		nng_msg_alloc(&msg, sizeof(Result_Info) + matrix_size(product));
+		b = nng_msg_body(msg);
 		b += write_result_info(b, info);
 		b += write_matrix(b, product);
-		zmq_send(push, buf, b - buf, 0);
+		
+		nng_sendmsg(push, msg, 0);
 	}
 	
-	zmq_close(push);
-	zmq_ctx_destroy(zmq_ctx);
+	nng_socket_close(push);
+	nng_socket_close(pull);
+	
+	nng_fini();
 	return 0;
 }
