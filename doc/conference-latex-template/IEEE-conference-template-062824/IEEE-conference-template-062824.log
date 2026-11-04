@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex 2025.12.22)  25 OCT 2026 15:55
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex 2025.12.22)  4 NOV 2026 14:28
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -318,30 +318,62 @@ LaTeX Font Info:    Trying to load font information for U+msb on input line 59.
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
 LaTeX Font Info:    Calculating math sizes for size <11> on input line 59.
+<workflow.png, id=1, 521.44812pt x 47.17625pt>
+File: workflow.png Graphic file (type png)
+<use workflow.png>
+Package pdftex.def Info: workflow.png  used on input line 77.
+(pdftex.def)             Requested size: 258.0pt x 23.34186pt.
+
+Overfull \hbox (6.0pt too wide) in paragraph at lines 77--78
+ [][] 
+ []
+
+[1{c:/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{c:/texlive/202
+5/texmf-dist/fonts/enc/dvips/base/8r.enc}
+
+
+ <./workflow.png>]
 LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 1
-06.
+17.
 
 (c:/texlive/2025/texmf-dist/tex/latex/psnfss/ot1pcr.fd
 File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
-) [1{c:/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{c:/texlive/2
-025/texmf-dist/fonts/enc/dvips/base/8r.enc}
+)
 
+LaTeX Warning: Citation `b7' on page 2 undefined on input line 166.
 
-]
-<fig1.png, id=14, 249.3315pt x 189.22694pt>
-File: fig1.png Graphic file (type png)
-<use fig1.png>
-Package pdftex.def Info: fig1.png  used on input line 211.
-(pdftex.def)             Requested size: 249.33087pt x 189.22647pt.
+[2]
 LaTeX Font Info:    Trying to load font information for OMS+ptm on input line 2
-22.
+28.
  (c:/texlive/2025/texmf-dist/tex/latex/psnfss/omsptm.fd
 File: omsptm.fd 
 )
 LaTeX Font Info:    Font shape `OMS/ptm/m/n' in size <10> not available
-(Font)              Font shape `OMS/cmsy/m/n' tried instead on input line 222.
+(Font)              Font shape `OMS/cmsy/m/n' tried instead on input line 228.
 
-[2 <./fig1.png (PNG copy)>]
+
+LaTeX Warning: Citation `b5' on page 3 undefined on input line 253.
+
+
+LaTeX Warning: Citation `b6' on page 3 undefined on input line 258.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 263--264
+[]\OT1/ptm/m/n/8 Applications of Ma-trix Mul-ti-pli-ca-tion, Hay-at-ul-lah Saee
+d and
+ []
+
+
+Overfull \hbox (37.48622pt too wide) in paragraph at lines 263--264
+\OT1/ptm/m/n/8 https://pdfs.semanticscholar.org/935f/769b92036831dae67f785c317f
+ba8af032b7.pdf 
+ []
+
+
+Underfull \hbox (badness 1622) in paragraph at lines 264--267
+\OT1/ptm/m/n/8 Zem-ing Liu, and Yizhuo Wang. 2023. A Sys-tem-atic Sur-vey of
+ []
+
 
 ** Conference Paper **
 Before submitting the final camera ready copy, remember to:
@@ -358,15 +390,19 @@ Before submitting the final camera ready copy, remember to:
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-11-14>
  ***********
+
+
+LaTeX Warning: There were undefined references.
+
  ) 
 Here is how much of TeX's memory you used:
- 4307 strings out of 467538
- 66506 string characters out of 5423724
- 490175 words of memory out of 5000000
- 33159 multiletter control sequences out of 15000+600000
+ 4303 strings out of 467538
+ 66517 string characters out of 5423724
+ 489152 words of memory out of 5000000
+ 33155 multiletter control sequences out of 15000+600000
  678826 words of font info for 141 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 57i,11n,65p,606b,318s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 57i,11n,65p,687b,318s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <c:/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><c:/tex
 live/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb><c:/texlive/2025/
 texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb><c:/texlive/2025/texmf-dist/
@@ -377,10 +413,10 @@ msfonts/cm/cmsy7.pfb><c:/texlive/2025/texmf-dist/fonts/type1/urw/courier/ucrr8a
 025/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb><c:/texlive/2025/texmf-dist/fo
 nts/type1/urw/times/utmr8a.pfb><c:/texlive/2025/texmf-dist/fonts/type1/urw/time
 s/utmri8a.pfb>
-Output written on IEEE-conference-template-062824.pdf (3 pages, 145631 bytes).
+Output written on IEEE-conference-template-062824.pdf (3 pages, 160049 bytes).
 PDF statistics:
- 71 PDF objects out of 1000 (max. 8388607)
- 42 compressed objects within 1 object stream
+ 73 PDF objects out of 1000 (max. 8388607)
+ 43 compressed objects within 1 object stream
  0 named destinations out of 1000 (max. 500000)
  6 words of extra memory for PDF output out of 10000 (max. 10000000)
 

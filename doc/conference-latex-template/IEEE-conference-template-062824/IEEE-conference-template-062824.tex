@@ -69,10 +69,21 @@ component, formatting, style, styling, insert.
 \end{IEEEkeywords}
 
 \section{Introduction}
-The processing of data for the gain of informations is a crucial part in many scientific or engineering fields. Data Science generalize the processing of data in three phases. The third phase is about analysing the data. Matrices are naturally found in this step. They are used for represent the Data in a simplified form and processed it with different operations. One important operation is the matrix multiplication.       
+The processing of data for the gain of informations is a crucial part in many scientific or engineering fields. Data Science generalize the processing of data in three phases. The third phase is about analysing the data \cite{b1}. Matrices are naturally found in this step. They are used for represent the Data in a simplified form and processed it with different operations or methods. Generally, Matrices as part of linear algebra are used for formalisation in Data Science which is elaborate in \cite{b2}. The matrix operation of multiplication is applicated in statistical investigations or in fields of computer science. \par
+The change of an animal population is used as metric in biological research. The female members of this population are grouped in n age classes. The actual population is represented with vector x, the next following population with vector y. Both vectors have n dimensions. The matrix A holds the coeffizents of new born femals and survived femals from the actual to the next population. The development is determined with the multiplication of y = A * x. This example is illustrated with additional statistical applications of matrix multiplication in \cite{b3}. \par
+The multiplication of a sparse matrix offers a kernal for computional expensive applications of graph algorithms, search algorithms or multigrid solvers. The study in \cite{b4} discuss the optimization of sparse matrix multiplication. It illustrateds scientific applications, the current research status, state-of-the-art implementations and challenges of current research effort. A typical workflow of sparse matrix multiplication is visualized in ``Fig.~\ref{fig1}''. 
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.5\textwidth]{workflow.png}
+\caption{Basic workflow of sparse matrix multiplication. \cite{b4}}
+\label{fig1}
+\end{figure}
+
+It contains five stages with size prediction, memory allocation, work partition and load balance, numeric multiplication and result accumulation. This concept is specified in chapter four of \cite{b4}. \par
+This study offers a usable implementation of the concept in ``Fig.~\ref{fig1}''.                  
+In Backrounds it will discuss the used frameworks and partitionade algorithm. Experimental Design will illustrate the code architecture and call structure during an multiplication process. It will also clarify the used data structures for the matrices. In Results are the performance measurements collected and discussed. The study will close with a conclusion.    
 
 \section{Background}
-
 \section{Experimental Design}
 
 
@@ -188,7 +199,7 @@ bottom of columns. Avoid placing them in the middle of columns. Large
 figures and tables may span across both columns. Figure captions should be 
 below the figures; table heads should appear above the tables. Insert 
 figures and tables after they are cited in the text. Use the abbreviation 
-``Fig.~\ref{fig}'', even at the beginning of a sentence.
+ even at the beginning of a sentence.
 
 \begin{table}[htbp]
 \caption{Table Type Styles}
@@ -207,11 +218,6 @@ copy& More table copy$^{\mathrm{a}}$& &  \\
 \end{center}
 \end{table}
 
-\begin{figure}[htbp]
-\centerline{\includegraphics{fig1.png}}
-\caption{Example of a figure caption.}
-\label{fig}
-\end{figure}
 
 Figure Labels: Use 8 point Times New Roman for Figure labels. Use words 
 rather than symbols or abbreviations when writing Figure axis labels to 
@@ -252,17 +258,12 @@ For papers published in translation journals, please give the English
 citation first, followed by the original foreign-language citation \cite{b6}.
 
 \begin{thebibliography}{00}
-\bibitem{b1} G. Eason, B. Noble, and I. N. Sneddon, ``On certain integrals of Lipschitz-Hankel type involving products of Bessel functions,'' Phil. Trans. Roy. Soc. London, vol. A247, pp. 529--551, April 1955.
-\bibitem{b2} J. Clerk Maxwell, A Treatise on Electricity and Magnetism, 3rd ed., vol. 2. Oxford: Clarendon, 1892, pp.68--73.
-\bibitem{b3} I. S. Jacobs and C. P. Bean, ``Fine particles, thin films and exchange anisotropy,'' in Magnetism, vol. III, G. T. Rado and H. Suhl, Eds. New York: Academic, 1963, pp. 271--350.
-\bibitem{b4} K. Elissa, ``Title of paper if known,'' unpublished.
-\bibitem{b5} R. Nicole, ``Title of paper with only first word capitalized,'' J. Name Stand. Abbrev., in press.
-\bibitem{b6} Y. Yorozu, M. Hirano, K. Oka, and Y. Tagawa, ``Electron spectroscopy studies on magneto-optical media and plastic substrate interface,'' IEEE Transl. J. Magn. Japan, vol. 2, pp. 740--741, August 1987 [Digests 9th Annual Conf. Magnetics Japan, p. 301, 1982].
-\bibitem{b7} M. Young, The Technical Writer's Handbook. Mill Valley, CA: University Science, 1989.
-\bibitem{b8} D. P. Kingma and M. Welling, ``Auto-encoding variational Bayes,'' 2013, arXiv:1312.6114. [Online]. Available: https://arxiv.org/abs/1312.6114
-\bibitem{b9} S. Liu, ``Wi-Fi Energy Detection Testbed (12MTC),'' 2023, gitHub repository. [Online]. Available: https://github.com/liustone99/Wi-Fi-Energy-Detection-Testbed-12MTC
-\bibitem{b10} ``Treatment episode data set: discharges (TEDS-D): concatenated, 2006 to 2009.'' U.S. Department of Health and Human Services, Substance Abuse and Mental Health Services Administration, Office of Applied Studies, August, 2013, DOI:10.3886/ICPSR30122.v2
-\bibitem{b11} K. Eves and J. Valasek, ``Adaptive control for singularly perturbed systems examples,'' Code Ocean, Aug. 2023. [Online]. Available: https://codeocean.com/capsule/4989235/tree
+\bibitem{b1}Hayashi, C. (1998). What is Data Science ? Fundamental Concepts and a Heuristic Example. In: Hayashi, C., Yajima, K., Bock, HH., Ohsumi, N., Tanaka, Y., Baba, Y. (eds) Data Science, Classification, and Related Methods. Studies in Classification, Data Analysis, and Knowledge Organization. Chapter 2, Page 41 Springer, Tokyo. 
+\bibitem{b2} Stoll M. A literature survey of matrix methods for data science. 2020; [Online] Available: https://doi.org/10.1002/gamm.202000013.
+\bibitem{b3} Applications of Matrix Multiplication, Hayatullah Saeed and Mohammad Azim Nazari, Journal for Research in Applied Sciences and Biotechnology, Vol. 3 No. 3 (2024): June Issue; [Online] Availabel: https://pdfs.semanticscholar.org/935f/769b92036831dae67f785c317fba8af032b7.pdf
+\bibitem{b4}Jianhua Gao, Weixing Ji, Fangli Chang, Shiyu Han, Bingxin Wei, Zeming Liu, and Yizhuo Wang. 2023. A
+Systematic Survey of General Sparse Matrix-matrix Multiplication. ACM Comput. Surv. 55, 12, Article 244
+(March 2023), 36 pages. [Online] Availabel: https://doi.org/10.1145/3571157
 \end{thebibliography}
 
 \vspace{12pt}
