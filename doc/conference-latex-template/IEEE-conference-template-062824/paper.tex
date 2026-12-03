@@ -70,6 +70,89 @@ Matrix multiplication has a wide varity of applications. This study offers a usa
 In Backrounds it will discuss the used frameworks and partitionade algorithm. Experimental Design will illustrate the code architecture and call structure during an multiplication process. It will also clarify the used data structures for the matrices. In Results are the performance measurements collected and discussed. The study will close with a conclusion.    
 
 \section{Background}
+This section introduces the three building blocks of the implementation: the
+divide-and-conquer partitioning of matrix products, the messaging library that
+connects the processes, and the container platform that hosts them.
+
+\subsection{Divide-and-Conquer Matrix Multiplication}
+Let $A$ be an $n \times m$ matrix and $B$ an $m \times p$ matrix. Their
+product $C = AB$ is an $n \times p$ matrix with
+$c_{ij} = \sum_{k=1}^{m} a_{ik} b_{kj}$. The straightforward triple-loop
+algorithm performs $nmp$ multiply-add operations, which is $O(n^3)$ for square
+matrices. Divide and conquer reduces one large product to several smaller
+products of submatrices (blocks). These block products are independent of one
+another and can be computed in parallel. In the terminology of the workflow in
+Fig.~\ref{fig1}, this corresponds to the work partition stage, followed by
+numeric multiplication and result accumulation. Note that the workflow in
+Fig.~\ref{fig1} was described for sparse matrices, whereas our implementation
+operates on dense matrices.
+
+Because the matrices are not required to be square, we use the variant of the
+algorithm for matrices of arbitrary shape. Instead of splitting into four
+submatrices, it splits a matrix into two parts of equal size, or as close to
+equal as possible when a dimension is odd. The split is made along the largest
+of the dimensions $n$, $m$ and $p$. The algorithm is defined as follows.
+
+\emph{Base case:} if $\max(n, m, p)$ is at most a threshold $t$ (set to 10 in
+our implementation), the product is computed directly with the sequential
+iterative algorithm.
+
+\emph{Recursive case 1:} if $\max(n, m, p) = n$, $A$ is split horizontally
+into a top part $A_1$ and a bottom part $A_2$:
+\begin{equation}
+C = \begin{pmatrix} A_1 \\ A_2 \end{pmatrix} B
+  = \begin{pmatrix} A_1 B \\ A_2 B \end{pmatrix}.
+\end{equation}
+
+\emph{Recursive case 2:} else, if $\max(n, m, p) = p$, $B$ is split
+vertically into a left part $B_1$ and a right part $B_2$:
+\begin{equation}
+C = A \begin{pmatrix} B_1 & B_2 \end{pmatrix}
+  = \begin{pmatrix} A B_1 & A B_2 \end{pmatrix}.
+\end{equation}
+
+\emph{Recursive case 3:} otherwise, $\max(n, m, p) = m$. $A$ is split
+vertically into a left part $A_1$ and a right part $A_2$, and $B$ is split
+horizontally into a top part $B_1$ and a bottom part $B_2$, so that the inner
+dimensions of each pair still match:
+\begin{equation}
+C = \begin{pmatrix} A_1 & A_2 \end{pmatrix}
+    \begin{pmatrix} B_1 \\ B_2 \end{pmatrix}
+  = A_1 B_1 + A_2 B_2.
+\end{equation}
+
+In cases 1 and 2 the partial results occupy disjoint regions of $C$ and only
+need to be placed at the correct offset. In case 3 the partial results cover
+the same region of $C$ and must be summed. When several dimensions are tied
+for largest, our implementation tests $m$ first, then $n$, then $p$. The
+threshold $t$ controls the granularity of the decomposition: a small $t$
+produces many small tasks, which increases parallelism but also communication
+overhead, while a large $t$ produces few large tasks.
+
+\subsection{Message Passing with NNG}
+Processes that do not share memory coordinate by exchanging messages. NNG
+(``nanomsg next generation'') is a C messaging library that provides a set of
+protocols implementing common communication patterns, together with several
+transports (The key library we used for this project). 
+We use its pipeline pattern, in which push sockets distribute
+messages to connected pull sockets in a round-robin fashion, which makes the
+pattern suitable for load balancing. Sends observe flow control, so a push
+socket waits when no peer is ready to receive. The pattern does not
+acknowledge messages and therefore does not guarantee delivery. Our system
+uses two pipelines over TCP: one carrying block pairs from the head to the
+workers, and one carrying partial products back. The head binds both
+endpoints and the workers connect to them, so the number of workers can change
+without reconfiguring the head.
+
+\subsection{Containerization with Docker}
+Docker packages an application together with its dependencies into a
+container. Containers virtualize at the operating system level rather than the
+hardware level, using kernel namespaces for isolation and control groups for
+resource accounting and limiting. Compared with virtual machines, containers
+share the host kernel and start and stop quickly. This lets us run one head
+and several workers as isolated processes on a single host, connected by a
+virtual network, and makes the experimental setup reproducible on various types of machines
+
 \section{Experimental Design}
 The Experimental Design apply roughly the schema of ``Fig.~\ref{fig1}''. The Design will not have any step of size prediction. The memory allocation is connected with work partition as the first step. After that follows numeric multiplication and result accumulation. Based on this steps the Design will implement the theoretical concept of the devide-and-conquer algorithm for matrix multiplication, which relies on block partion. The details of this algorithm are explained in chapter Background. \par 
 The codebase is implemented in the context of the parallel computing paradigma. Hence, it consists of two classes: head.c and worker.c. Every session has one head object and multiple worker objects. The network interface is implemented with the Socket API of the high-performance asynchronous messaging library ZeroMQ, which is explained in chapter Background. The infrastructure of parallel computing of one session is generated by the docker engine, which is also explained in chapter Background. All instances of head and workers start with the initialization of there network interface. After that, the step for work partition and allocation begins with a recursive call structure which is visualized in ``Fig.~\ref{fig2}''.
