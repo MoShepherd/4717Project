@@ -1,0 +1,101 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
+%Template version as of 6/27/2024
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\begin{document}
+
+\title{Parallised Workflow of Matrix Multiplication with Devide and Conquer Algorithm*\\
+%{\footnotesize \textsuperscript{*}Note: Sub-titles are not captured for https://ieeexplore.ieee.org  and should not be used}
+%\thanks{Identify applicable funding agency here. If none, delete this.}
+}\author{
+\IEEEauthorblockN{1\textsuperscript{st} Jack Barbieri }
+\IEEEauthorblockA{\textit{Dept. of Computer Science} \\
+\textit{Tennessee Technological University}\\
+Cookeville, United States \\
+jmbarbieri42@tntech.edu}
+\and
+\IEEEauthorblockN{2\textsuperscript{nd} Edward Sirovy}
+\IEEEauthorblockA{\textit{Dept. of Computer Science} \\
+\textit{Tennessee Technological University}\\
+Cookeville, United States\\
+elsirovy42@tntech.edu}
+\and
+\IEEEauthorblockN{3\textsuperscript{rd} Thomas Zannucci}
+\IEEEauthorblockA{\textit{Dept. of Computer Science} \\
+\textit{Tennessee Technological Universtiy}\\
+Cookeville, United States\\
+tjzannucci42@tntech.edu}
+\and
+\IEEEauthorblockN{4\textsuperscript{th} Moritz Schäfer}
+\IEEEauthorblockA{\textit{} \\
+\textit{Technische Hochschule Koeln}\\
+Koeln, Bundesrepublik Deutschland \\
+moritz.schaefer@smail.th-koeln.de}}
+
+
+\maketitle
+
+\begin{abstract}
+This document is a model and instructions for \LaTeX.
+This and the IEEEtran.cls file define the components of your paper [title, text, heads, etc.]. *CRITICAL: Do Not Use Symbols, Special Characters, Footnotes, 
+or Math in Paper Title or Abstract.
+\end{abstract}
+
+\begin{IEEEkeywords}
+component, formatting, style, styling, insert.
+\end{IEEEkeywords}
+
+\section{Introduction}
+The processing of data for the gain of informations is a crucial part in many scientific or engineering fields. Data Science generalize the processing of data in three phases. The third phase is about analysing the data \cite{b1}. Matrices are naturally found in this step. They are used for represent the Data in a simplified form and processed it with different operations or methods. Generally, Matrices as part of linear algebra are used for formalisation in Data Science which is elaborate in \cite{b2}. The matrix operation of multiplication is applicated in statistical investigations or in fields of computer science. \par
+The change of an animal population is used as metric in biological research. The female members of this population are grouped in n age classes. The actual population is represented with vector x, the next following population with vector y. Both vectors have n dimensions. The matrix A holds the coeffizents of new born femals and survived femals from the actual to the next population. The development is determined with the multiplication of y = A * x. This example is illustrated with additional statistical applications of matrix multiplication in \cite{b3}. \par
+The multiplication of a sparse matrix offers a kernal for computional expensive applications of graph algorithms, search algorithms or multigrid solvers. The study in \cite{b4} discuss the optimization of sparse matrix multiplication. It illustrateds scientific applications, the current research status, state-of-the-art implementations and challenges of current research effort. A typical workflow of parallelized sparse matrix multiplication is visualized in ``Fig.~\ref{fig1}''. 
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.5\textwidth]{workflow.png}
+\caption{Basic workflow of sparse matrix multiplication. \cite{b4}}
+\label{fig1}
+\end{figure}
+
+It contains five stages with size prediction, memory allocation, work partition and load balance, numeric multiplication and result accumulation. This concept is specified in chapter four of \cite{b4}. \par
+Matrix multiplication has a wide varity of applications. This study offers a usable implementation depending on the concept in ``Fig.~\ref{fig1}''.                  
+In Backrounds it will discuss the used frameworks and partitionade algorithm. Experimental Design will illustrate the code architecture and call structure during an multiplication process. It will also clarify the used data structures for the matrices. In Results are the performance measurements collected and discussed. The study will close with a conclusion.    
+
+\section{Background}
+\section{Experimental Design}
+The Experimental Design apply roughly the schema of ``Fig.~\ref{fig1}''. The Design will not have any step of size prediction. The memory allocation is connected with work partition as the first step. After that follows numeric multiplication and result accumulation. Based on this steps the Design will implement the theoretical concept of the devide-and-conquer algorithm for matrix multiplication, which relies on block partion. The details of this algorithm are explained in chapter Background. \par 
+The codebase is implemented in the context of the parallel computing paradigma. Hence, it consists of two classes: head.c and worker.c. Every session has one head object and multiple worker objects. The network interface is implemented with the Socket API of the high-performance asynchronous messaging library ZeroMQ, which is explained in chapter Background. The infrastructure of parallel computing of one session is generated by the docker engine, which is also explained in chapter Background. All instances of head and workers start with the initialization of there network interface. After that, the step for work partition and allocation begins with a recursive call structure which is visualized in ``Fig.~\ref{fig2}''.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.5\textwidth]{sequence.png}
+\caption{The call structure for work distribution and allocation depends on recursion.}
+\label{fig2}
+\end{figure}
+\subsection{Allocation and Distribution}
+\subsection{Numeric Multiplication}
+\subsection{Result accumulation}
+\subsection{Result Vallidation}
+
+
+\begin{thebibliography}{00}
+\bibitem{b1}Hayashi, C. (1998). What is Data Science ? Fundamental Concepts and a Heuristic Example. In: Hayashi, C., Yajima, K., Bock, HH., Ohsumi, N., Tanaka, Y., Baba, Y. (eds) Data Science, Classification, and Related Methods. Studies in Classification, Data Analysis, and Knowledge Organization. Chapter 2, Page 41 Springer, Tokyo. 
+\bibitem{b2} Stoll M. A literature survey of matrix methods for data science. 2020; [Online] Available: https://doi.org/10.1002/gamm.202000013.
+\bibitem{b3} Applications of Matrix Multiplication, Hayatullah Saeed and Mohammad Azim Nazari, Journal for Research in Applied Sciences and Biotechnology, Vol. 3 No. 3 (2024): June Issue; [Online] Availabel: https://pdfs.semanticscholar.org/935f/769b92036831dae67f785c317fba8af032b7.pdf
+\bibitem{b4}Jianhua Gao, Weixing Ji, Fangli Chang, Shiyu Han, Bingxin Wei, Zeming Liu, and Yizhuo Wang. 2023. A
+Systematic Survey of General Sparse Matrix-matrix Multiplication. ACM Comput. Surv. 55, 12, Article 244
+(March 2023), 36 pages. [Online] Availabel: https://doi.org/10.1145/3571157
+\end{thebibliography}
+
+\vspace{12pt}
+\color{red}
+IEEE conference templates contain guidance text for composing and formatting conference papers. Please ensure that all template text is removed from your conference paper prior to submission to the conference. Failure to remove the template text from your paper may result in your paper not being published.
+
+\end{document}
