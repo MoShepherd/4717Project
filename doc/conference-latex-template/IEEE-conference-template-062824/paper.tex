@@ -151,7 +151,7 @@ hardware level, using kernel namespaces for isolation and control groups for
 resource accounting and limiting. Compared with virtual machines, containers
 share the host kernel and start and stop quickly. This lets us run one head
 and several workers as isolated processes on a single host, connected by a
-virtual network, and makes the experimental setup reproducible on various types of machines
+virtual network, and makes the experimental setup reproducible on various types of machines.
 
 \section{Experimental Design}
 The Experimental Design apply roughly the schema of ``Fig.~\ref{fig1}''. The Design will not have any step of size prediction. The memory allocation is connected with work partition as the first step. After that follows numeric multiplication and result accumulation. Based on this steps the Design will implement the theoretical concept of the devide-and-conquer algorithm for matrix multiplication, which relies on block partion. The details of this algorithm are explained in chapter Background. \par 
@@ -168,6 +168,131 @@ The codebase is implemented in the context of the parallel computing paradigma. 
 \subsection{Result Vallidation}
 
 
+\section{Results}
+The performance of the implemented divide-and-conquer algorithm is determined
+by the execution time of the multiplication process. To evaluate the
+parallelized workflow, the implementation is compared to a conventional
+sequential matrix multiplication algorithm. The number of worker instances is
+varied during the experiments to investigate its influence on the performance
+of the system.
+
+The first experimental setup consists of two $100 \times 100$ matrices. The
+threshold for the recursive work partition is set to 10. Following the
+recursive call structure illustrated in Fig.~\ref{fig2}, the head generates
+4,096 multiplication tasks, since each dimension is halved four times
+($16^3 = 4096$). The tasks are distributed to the worker instances, where the
+numeric multiplication is performed. The calculated submatrices are
+transmitted back to the head for result accumulation.
+
+\subsection{Execution Time}
+The execution time of the parallelized workflow is measured from the beginning
+of the work partition until the completion of result accumulation. The
+execution time of the sequential multiplication is measured separately with
+the same input matrices.
+
+The measurements are illustrated in Fig.~\ref{fig3}. With one worker instance,
+the multiplication process requires approximately 2.516 seconds. Increasing
+the number of workers to two decreases the execution time to approximately
+0.775 seconds, and a further increase to four workers reduces it to 0.691
+seconds.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{fig3_time.png}
+\caption{Execution time of the parallelized workflow for different numbers of
+worker instances.}
+\label{fig3}
+\end{figure}
+
+The increase from four to eight workers does not result in a further
+reduction of the execution time, which rises to 0.768 seconds. With sixteen
+workers, the lowest execution time of approximately 0.685 seconds is measured.
+The difference between the execution times of four and sixteen workers is
+relatively small. Hence, the measurements indicate that an increase in the
+number of worker instances does not necessarily result in a proportional
+increase in performance.
+
+\subsection{Comparison with Sequential Multiplication}
+The comparison of the sequential and parallelized multiplication processes is
+illustrated in Fig.~\ref{fig4}. The execution time of the sequential
+implementation remains approximately 0.0025 seconds throughout the
+experiments.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{fig4_comparison.png}
+\caption{Execution time of the parallelized and the sequential multiplication
+for different numbers of worker instances.}
+\label{fig4}
+\end{figure}
+
+In comparison to the sequential implementation, the parallelized workflow
+requires additional operations for memory allocation, work partition,
+communication between the head and worker instances, and result accumulation.
+For the given matrix dimensions and threshold, these additional operations
+potentially require more computational time than the numeric multiplication
+itself. Hence, the parallelized implementation does not achieve a lower
+execution time than the sequential implementation in the conducted
+experiments.
+
+\subsection{Scalability of the System}
+The scalability of the system describes the development of its performance
+with an increasing number of worker instances. For its evaluation, the
+execution time $T_1$ of the parallelized workflow with one worker instance is
+used as the reference. The relative speedup $S(N)$ for $N$ worker instances is
+calculated by dividing the reference time by the execution time $T_N$ of the
+evaluated configuration, and the efficiency $E(N)$ relates the speedup to the
+number of workers:
+\begin{equation}
+S(N) = \frac{T_1}{T_N}, \qquad E(N) = \frac{S(N)}{N}.
+\end{equation}
+
+As illustrated in Fig.~\ref{fig5}, the implementation with two worker
+instances achieves a relative speedup of approximately 3.25. With four worker
+instances, a speedup of approximately 3.64 is achieved. The highest measured
+speedup is approximately 3.67 with sixteen worker instances.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{fig5_speedup.png}
+\caption{Relative speedup compared to one worker instance.}
+\label{fig5}
+\end{figure}
+
+The efficiency of the parallelized workflow in relation to the number of
+workers is illustrated in Fig.~\ref{fig6}. The measured efficiency decreases
+considerably beyond two workers. This indicates that the additional worker
+instances do not contribute equally to the reduction of the execution time.
+The result of the two-worker configuration exceeds the theoretical linear
+speedup. This observation may be influenced by the initialization of the
+network connections and variations in the execution environment. Further
+measurements are required to determine whether this behavior is reproducible.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{fig6_efficiency.png}
+\caption{Efficiency of the parallelized workflow in relation to the number of
+worker instances.}
+\label{fig6}
+\end{figure}
+
+\subsection{Evaluation of the Results}
+The results show that communication and work distribution have a major
+influence on the performance of the parallelized workflow. Because the
+matrices used in these experiments are relatively small, the time spent
+distributing the tasks and collecting the results may be greater than the time
+needed to perform the multiplication itself.
+
+Adding more workers generally helped reduce the execution time, but
+sequential multiplication was still significantly faster in every experiment.
+So far, the experiments have only been conducted with one matrix size and one
+threshold. Testing larger matrices and different thresholds would give a
+better understanding of when the parallelized approach could become more
+beneficial than sequential multiplication.
+
+\section{Conclusion}
+waiting to be written
+
 \begin{thebibliography}{00}
 \bibitem{b1}Hayashi, C. (1998). What is Data Science ? Fundamental Concepts and a Heuristic Example. In: Hayashi, C., Yajima, K., Bock, HH., Ohsumi, N., Tanaka, Y., Baba, Y. (eds) Data Science, Classification, and Related Methods. Studies in Classification, Data Analysis, and Knowledge Organization. Chapter 2, Page 41 Springer, Tokyo. 
 \bibitem{b2} Stoll M. A literature survey of matrix methods for data science. 2020; [Online] Available: https://doi.org/10.1002/gamm.202000013.
@@ -180,9 +305,5 @@ Group BV. [Online]. Available: https://nng.nanomsg.org
 \bibitem{b6} D. Merkel, ``Docker: Lightweight Linux containers for consistent
 development and deployment,'' \emph{Linux J.}, vol. 2014, no. 239, Mar. 2014.
 \end{thebibliography}
-
-\vspace{12pt}
-\color{red}
-IEEE conference templates contain guidance text for composing and formatting conference papers. Please ensure that all template text is removed from your conference paper prior to submission to the conference. Failure to remove the template text from your paper may result in your paper not being published.
 
 \end{document}
