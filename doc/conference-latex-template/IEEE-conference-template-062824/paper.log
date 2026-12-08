@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex 2025.12.22)  2 DEC 2026 18:46
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex 2025.12.22)  7 DEC 2026 22:47
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -321,18 +321,8 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 <workflow.png, id=1, 521.44812pt x 47.17625pt>
 File: workflow.png Graphic file (type png)
 <use workflow.png>
-Package pdftex.def Info: workflow.png  used on input line 63.
+Package pdftex.def Info: workflow.png  used on input line 78.
 (pdftex.def)             Requested size: 258.0pt x 23.34186pt.
-
-Overfull \hbox (6.0pt too wide) in paragraph at lines 63--64
- [][] 
- []
-
-<sequence.png, id=3, 514.92375pt x 1173.38374pt>
-File: sequence.png Graphic file (type png)
-<use sequence.png>
-Package pdftex.def Info: sequence.png  used on input line 78.
-(pdftex.def)             Requested size: 258.0pt x 587.92583pt.
 
 Overfull \hbox (6.0pt too wide) in paragraph at lines 78--79
  [][] 
@@ -343,19 +333,53 @@ Overfull \hbox (6.0pt too wide) in paragraph at lines 78--79
 
 
  <./workflow.png>]
-Underfull \hbox (badness 10000) in paragraph at lines 91--92
+<sequence.png, id=13, 514.92375pt x 1173.38374pt>
+File: sequence.png Graphic file (type png)
+<use sequence.png>
+Package pdftex.def Info: sequence.png  used on input line 176.
+(pdftex.def)             Requested size: 258.0pt x 587.92583pt.
+
+Overfull \hbox (6.0pt too wide) in paragraph at lines 176--177
+ [][] 
+ []
+
+[2] [3 <./sequence.png>]
+<fig3_time.png, id=27, 1606.0pt x 1003.75pt>
+File: fig3_time.png Graphic file (type png)
+<use fig3_time.png>
+Package pdftex.def Info: fig3_time.png  used on input line 223.
+(pdftex.def)             Requested size: 252.0pt x 157.49414pt.
+<fig4_comparison.png, id=28, 1606.0pt x 1003.75pt>
+File: fig4_comparison.png Graphic file (type png)
+<use fig4_comparison.png>
+Package pdftex.def Info: fig4_comparison.png  used on input line 245.
+(pdftex.def)             Requested size: 252.0pt x 157.49414pt.
+<fig5_speedup.png, id=29, 1606.0pt x 1003.75pt>
+File: fig5_speedup.png Graphic file (type png)
+<use fig5_speedup.png>
+Package pdftex.def Info: fig5_speedup.png  used on input line 279.
+(pdftex.def)             Requested size: 252.0pt x 157.49414pt.
+ [4 <./fig3_time.png (PNG copy)> <./fig4_comparison.png (PNG copy)> <./fig5_spe
+edup.png (PNG copy)>]
+<fig6_efficiency.png, id=33, 1606.0pt x 1003.75pt>
+File: fig6_efficiency.png Graphic file (type png)
+<use fig6_efficiency.png>
+Package pdftex.def Info: fig6_efficiency.png  used on input line 295.
+(pdftex.def)             Requested size: 252.0pt x 157.49414pt.
+
+Underfull \hbox (badness 10000) in paragraph at lines 334--335
 []\OT1/ptm/m/n/8 Applications of Ma-trix Mul-ti-pli-ca-tion, Hay-at-ul-lah Saee
 d and
  []
 
 
-Overfull \hbox (37.48622pt too wide) in paragraph at lines 91--92
+Overfull \hbox (37.48622pt too wide) in paragraph at lines 334--335
 \OT1/ptm/m/n/8 https://pdfs.semanticscholar.org/935f/769b92036831dae67f785c317f
 ba8af032b7.pdf 
  []
 
 
-Underfull \hbox (badness 1622) in paragraph at lines 92--95
+Underfull \hbox (badness 1622) in paragraph at lines 335--338
 \OT1/ptm/m/n/8 Zem-ing Liu, and Yizhuo Wang. 2023. A Sys-tem-atic Sur-vey of
  []
 
@@ -370,28 +394,33 @@ Before submitting the final camera ready copy, remember to:
  uses only Type 1 fonts and that every step in the generation
  process uses the appropriate paper size.
 
-[2 <./sequence.png>] (./paper.aux)
+[5 <./fig6_efficiency.png (PNG copy)>] (./paper.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-11-14>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 4216 strings out of 467538
- 64934 string characters out of 5423724
- 486937 words of memory out of 5000000
- 33083 multiletter control sequences out of 15000+600000
- 667793 words of font info for 122 fonts, out of 8000000 for 9000
+ 4241 strings out of 467538
+ 65628 string characters out of 5423724
+ 492034 words of memory out of 5000000
+ 33115 multiletter control sequences out of 15000+600000
+ 665255 words of font info for 114 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 57i,11n,65p,759b,348s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<c:/texlive/2025/texmf-dist/fonts/type1/urw/times/utmb8a.pfb><c:/texlive/2025
-/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb><c:/texlive/2025/texmf-dist/fonts
-/type1/urw/times/utmr8a.pfb><c:/texlive/2025/texmf-dist/fonts/type1/urw/times/u
-tmri8a.pfb>
-Output written on paper.pdf (2 pages, 112857 bytes).
+ 57i,11n,65p,1310b,348s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<c:/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><c:/tex
+live/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><c:/texlive/2025
+/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb><c:/texlive/2025/texmf-dis
+t/fonts/type1/public/amsfonts/cm/cmr10.pfb><c:/texlive/2025/texmf-dist/fonts/ty
+pe1/public/amsfonts/cm/cmr7.pfb><c:/texlive/2025/texmf-dist/fonts/type1/public/
+amsfonts/cm/cmsy10.pfb><c:/texlive/2025/texmf-dist/fonts/type1/urw/times/utmb8a
+.pfb><c:/texlive/2025/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb><c:/texlive/
+2025/texmf-dist/fonts/type1/urw/times/utmr8a.pfb><c:/texlive/2025/texmf-dist/fo
+nts/type1/urw/times/utmri8a.pfb>
+Output written on paper.pdf (5 pages, 423871 bytes).
 PDF statistics:
- 37 PDF objects out of 1000 (max. 8388607)
- 20 compressed objects within 1 object stream
+ 80 PDF objects out of 1000 (max. 8388607)
+ 44 compressed objects within 1 object stream
  0 named destinations out of 1000 (max. 500000)
- 11 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 31 words of extra memory for PDF output out of 10000 (max. 10000000)
 
