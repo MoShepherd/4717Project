@@ -291,7 +291,20 @@ better understanding of when the parallelized approach could become more
 beneficial than sequential multiplication.
 
 \section{Conclusion}
-waiting to be written
+This paper presented a parallel implementation of matrix multiplication using
+docker containers based on a divide-and-conquer algorithm. A head process 
+recursively partitions the product into blocks and distributes them
+over NNG pipeline sockets to worker instances, which return
+partial results for accumulation. For two $100 \times 100$ matrices and a
+threshold of 10, increasing the number of workers from one to sixteen reduced
+the execution time from approximately 2.516 to 0.685 seconds, a maximum speedup
+of approximately 3.67 relative to one worker. The efficiency decreased considerably
+beyond two workers, and the sequential implementation, at approximately
+0.0025 seconds, was faster in each experiment. For this problem size, the
+communication and distribution overhead outweighs the cost of the numeric
+multiplication. Future work should test larger matrices and different
+thresholds to determine when the parallelized approach pays off, and 
+repeat the measurements to check whether the two-worker result is reproducible.
 
 \begin{thebibliography}{00}
 \bibitem{b1}Hayashi, C. (1998). What is Data Science ? Fundamental Concepts and a Heuristic Example. In: Hayashi, C., Yajima, K., Bock, HH., Ohsumi, N., Tanaka, Y., Baba, Y. (eds) Data Science, Classification, and Related Methods. Studies in Classification, Data Analysis, and Knowledge Organization. Chapter 2, Page 41 Springer, Tokyo. 
